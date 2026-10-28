@@ -23,7 +23,7 @@ if (EXISTS ${picoVscode})
     include(${picoVscode})
 endif()
 # ====================================================================================
-set(PICO_BOARD waveshare_core2350b CACHE STRING "Board type")
+set(PICO_BOARD pico2_w CACHE STRING "Board type")
 
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
@@ -56,6 +56,7 @@ target_include_directories(PinTest PRIVATE
 # Add any user requested libraries
 target_link_libraries(PinTest 
         hardware_clocks
+        pico_status_led
         )
 
 pico_add_extra_outputs(PinTest)
