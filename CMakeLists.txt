@@ -41,8 +41,8 @@ pico_set_program_name(PinTest "PinTest")
 pico_set_program_version(PinTest "0.1")
 
 # Modify the below lines to enable/disable output over UART/USB
-pico_enable_stdio_uart(PinTest 1)
-pico_enable_stdio_usb(PinTest 0)
+pico_enable_stdio_uart(PinTest 0)
+pico_enable_stdio_usb(PinTest 1)
 
 # Add the standard library to the build
 target_link_libraries(PinTest
@@ -61,3 +61,19 @@ target_link_libraries(PinTest
 
 pico_add_extra_outputs(PinTest)
 
+# Interactive version: turn single pins on and off with commands over USB serial.
+
+add_executable(PinCmd PinCmd.cpp )
+
+pico_set_program_name(PinCmd "PinCmd")
+pico_set_program_version(PinCmd "0.1")
+
+pico_enable_stdio_uart(PinCmd 0)
+pico_enable_stdio_usb(PinCmd 1)
+
+target_link_libraries(PinCmd
+        pico_stdlib
+        pico_status_led
+        )
+
+pico_add_extra_outputs(PinCmd)

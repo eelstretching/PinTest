@@ -4,8 +4,8 @@
 #include "pico/status_led.h"
 
 
-#define START_PIN 2
-#define END_PIN 17
+#define START_PIN 0
+#define END_PIN 31
 
 
 int main()
